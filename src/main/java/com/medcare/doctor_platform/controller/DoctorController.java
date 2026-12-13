@@ -3,7 +3,7 @@ package com.medcare.doctor_platform.controller;
 import com.medcare.doctor_platform.dto.request.UpdateDoctorProfileRequest;
 import com.medcare.doctor_platform.dto.response.DoctorProfileResponse;
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.service.DoctorProfileService;
+import com.medcare.doctor_platform.service.profile.DoctorProfileService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

@@ -6,7 +6,7 @@ import com.medcare.doctor_platform.entity.UserStatus;
 import com.medcare.doctor_platform.repository.DoctorProfileRepository;
 import com.medcare.doctor_platform.repository.PatientProfileRepository;
 import com.medcare.doctor_platform.repository.UserRepository;
-import com.medcare.doctor_platform.service.VerificationMailService;
+import com.medcare.doctor_platform.service.auth.VerificationMailService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;

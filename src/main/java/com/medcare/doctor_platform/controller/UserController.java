@@ -3,7 +3,7 @@ package com.medcare.doctor_platform.controller;
 import com.medcare.doctor_platform.dto.request.UpdateMeRequest;
 import com.medcare.doctor_platform.dto.response.UserMeResponse;
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.service.UserService;
+import com.medcare.doctor_platform.service.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;

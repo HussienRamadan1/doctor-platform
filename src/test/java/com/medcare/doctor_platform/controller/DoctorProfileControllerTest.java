@@ -49,7 +49,7 @@ class DoctorProfileControllerTest {
 
     @Test
     void getProfileBeforeFillingReturnsAnEmptyProfile() throws Exception {
-        String token = registerAndLoginDoctor("webdoctor-profile@example.com", "+966512000001");
+        String token = registerAndLogin("webdoctor-profile@example.com", "+966512000001", "DOCTOR");
 
         mockMvc.perform(get("/api/doctor/profile").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
@@ -57,6 +57,15 @@ class DoctorProfileControllerTest {
                 .andExpect(jsonPath("$.verified").value(false))
                 .andExpect(jsonPath("$.specialtyId").isEmpty())
                 .andExpect(jsonPath("$.languages").isEmpty());
+    }
+
+    @Test
+    void getProfileAsAPatientReturns403() throws Exception {
+        String token = registerAndLogin("webpatient-doctor-profile@example.com", "+966512000003", "PATIENT");
+
+        mockMvc.perform(get("/api/doctor/profile").header("Authorization", "Bearer " + token))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("FORBIDDEN"));
     }
 
     @Test
@@ -70,13 +79,13 @@ class DoctorProfileControllerTest {
                 .andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
     }
 
-    private String registerAndLoginDoctor(String email, String phone) throws Exception {
+    private String registerAndLogin(String email, String phone, String role) throws Exception {
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"fullName":"Omar Khaled","email":"%s","password":"Password123",
-                                 "phone":"%s","role":"DOCTOR","acceptTerms":true}
-                                """.formatted(email, phone)))
+                                 "phone":"%s","role":"%s","acceptTerms":true}
+                                """.formatted(email, phone, role)))
                 .andExpect(status().isCreated());
 
         MvcResult login = mockMvc.perform(post("/api/auth/login")

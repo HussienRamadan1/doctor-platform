@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.service;
+package com.medcare.doctor_platform.service.auth;
 
 import com.medcare.doctor_platform.config.AuthProperties;
 import com.medcare.doctor_platform.entity.User;

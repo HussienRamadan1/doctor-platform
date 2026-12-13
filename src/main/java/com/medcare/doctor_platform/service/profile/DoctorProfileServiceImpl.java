@@ -1,14 +1,14 @@
-package com.medcare.doctor_platform.service;
+package com.medcare.doctor_platform.service.profile;
 
 import com.medcare.doctor_platform.dto.request.UpdateDoctorProfileRequest;
 import com.medcare.doctor_platform.dto.response.DoctorProfileResponse;
 import com.medcare.doctor_platform.entity.DoctorProfile;
-import com.medcare.doctor_platform.entity.User;
 import com.medcare.doctor_platform.entity.UserRole;
 import com.medcare.doctor_platform.exception.ApiException;
 import com.medcare.doctor_platform.repository.DoctorProfileRepository;
 import com.medcare.doctor_platform.repository.SpecialtyRepository;
-import com.medcare.doctor_platform.repository.UserRepository;
+import com.medcare.doctor_platform.service.common.TextValues;
+import com.medcare.doctor_platform.service.user.UserGuard;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -23,7 +23,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class DoctorProfileServiceImpl implements DoctorProfileService {
 
-    private final UserRepository userRepository;
+    private final UserGuard userGuard;
     private final DoctorProfileRepository doctorProfileRepository;
     private final SpecialtyRepository specialtyRepository;
     private final DoctorProfileMapper doctorProfileMapper;
@@ -31,20 +31,14 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
     @Override
     @Transactional(readOnly = true)
     public DoctorProfileResponse getProfile(Long userId) {
+        userGuard.require(userId, UserRole.DOCTOR);
         return doctorProfileMapper.toResponse(loadProfile(userId));
     }
 
     @Override
     @Transactional
     public DoctorProfileResponse updateProfile(Long userId, UpdateDoctorProfileRequest request) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED",
-                        "Authentication is required."));
-        if (user.getRole() != UserRole.DOCTOR) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "FORBIDDEN",
-                    "Only doctors can change this profile.");
-        }
-
+        userGuard.require(userId, UserRole.DOCTOR);
         DoctorProfile profile = loadProfile(userId);
 
         if (request.specialtyId() != null) {
@@ -53,7 +47,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
                             "This specialty does not exist.")));
         }
         if (request.licenseNumber() != null) {
-            profile.setLicenseNumber(trimToNull(request.licenseNumber()));
+            profile.setLicenseNumber(TextValues.trimToNull(request.licenseNumber()));
         }
         if (request.consultationFee() != null) {
             profile.setConsultationFee(request.consultationFee());
@@ -62,10 +56,10 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
             profile.setYearsExperience(request.yearsExperience());
         }
         if (request.biography() != null) {
-            profile.setBiography(trimToNull(request.biography()));
+            profile.setBiography(TextValues.trimToNull(request.biography()));
         }
         if (request.clinicAddress() != null) {
-            profile.setClinicAddress(trimToNull(request.clinicAddress()));
+            profile.setClinicAddress(TextValues.trimToNull(request.clinicAddress()));
         }
         if (request.languages() != null) {
             profile.setLanguages(joinLanguages(request.languages()));
@@ -89,10 +83,5 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
             }
         }
         return normalized.isEmpty() ? null : String.join(", ", normalized);
-    }
-
-    private static String trimToNull(String value) {
-        String trimmed = value.trim();
-        return trimmed.isEmpty() ? null : trimmed;
     }
 }

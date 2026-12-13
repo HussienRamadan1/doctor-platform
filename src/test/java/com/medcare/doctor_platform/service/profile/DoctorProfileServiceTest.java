@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.service;
+package com.medcare.doctor_platform.service.profile;
 
 import com.medcare.doctor_platform.dto.request.UpdateDoctorProfileRequest;
 import com.medcare.doctor_platform.dto.response.DoctorProfileResponse;

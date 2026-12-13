@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.service;
+package com.medcare.doctor_platform.service.auth;
 
 import com.medcare.doctor_platform.dto.request.ForgotPasswordRequest;
 import com.medcare.doctor_platform.dto.request.LoginRequest;

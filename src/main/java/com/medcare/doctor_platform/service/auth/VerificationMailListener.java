@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.service;
+package com.medcare.doctor_platform.service.auth;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

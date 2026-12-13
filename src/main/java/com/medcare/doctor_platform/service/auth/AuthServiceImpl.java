@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.service;
+package com.medcare.doctor_platform.service.auth;
 
 import com.medcare.doctor_platform.config.AuthProperties;
 import com.medcare.doctor_platform.config.JwtService;
@@ -19,6 +19,8 @@ import com.medcare.doctor_platform.exception.ApiException;
 import com.medcare.doctor_platform.repository.DoctorProfileRepository;
 import com.medcare.doctor_platform.repository.PatientProfileRepository;
 import com.medcare.doctor_platform.repository.UserRepository;
+import com.medcare.doctor_platform.service.user.ProfileIdResolver;
+import com.medcare.doctor_platform.service.user.UserSummaryMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;

@@ -10,7 +10,7 @@ import com.medcare.doctor_platform.dto.response.AuthMessageResponse;
 import com.medcare.doctor_platform.dto.response.LoginResponse;
 import com.medcare.doctor_platform.dto.response.RegisterResponse;
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.service.AuthService;
+import com.medcare.doctor_platform.service.auth.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

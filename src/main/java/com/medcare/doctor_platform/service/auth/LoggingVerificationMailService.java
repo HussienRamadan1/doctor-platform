@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.service;
+package com.medcare.doctor_platform.service.auth;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;

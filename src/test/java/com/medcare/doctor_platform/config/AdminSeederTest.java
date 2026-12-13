@@ -4,7 +4,7 @@ import com.medcare.doctor_platform.entity.User;
 import com.medcare.doctor_platform.entity.UserRole;
 import com.medcare.doctor_platform.entity.UserStatus;
 import com.medcare.doctor_platform.repository.UserRepository;
-import com.medcare.doctor_platform.service.ProfileIdResolver;
+import com.medcare.doctor_platform.service.user.ProfileIdResolver;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
