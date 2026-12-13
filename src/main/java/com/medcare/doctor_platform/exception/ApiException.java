@@ -22,4 +22,9 @@ public class ApiException extends RuntimeException {
         this.code = code;
         this.fieldErrors = fieldErrors == null ? List.of() : fieldErrors;
     }
+
+    public static ApiException validation(String field, String message) {
+        return new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, "VALIDATION_ERROR", message,
+                List.of(new ApiErrorResponse.FieldError(field, message)));
+    }
 }

@@ -15,7 +15,6 @@ import com.medcare.doctor_platform.entity.PatientProfile;
 import com.medcare.doctor_platform.entity.User;
 import com.medcare.doctor_platform.entity.UserRole;
 import com.medcare.doctor_platform.entity.UserStatus;
-import com.medcare.doctor_platform.exception.ApiErrorResponse;
 import com.medcare.doctor_platform.exception.ApiException;
 import com.medcare.doctor_platform.repository.DoctorProfileRepository;
 import com.medcare.doctor_platform.repository.PatientProfileRepository;
@@ -34,7 +33,6 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.HexFormat;
-import java.util.List;
 import java.util.Locale;
 
 @Service
@@ -62,15 +60,15 @@ public class AuthServiceImpl implements AuthService {
                     "The terms must be accepted.");
         }
         if (request.role() == UserRole.ADMIN) {
-            throw fieldValidation("role", "Admin accounts are not created through this endpoint.");
+            throw ApiException.validation("role", "Admin accounts are not created through this endpoint.");
         }
         String email = normalizeEmail(request.email());
         String phone = request.phone().trim();
         if (userRepository.existsByEmail(email)) {
-            throw fieldValidation("email", "This email is already registered.");
+            throw ApiException.validation("email", "This email is already registered.");
         }
         if (userRepository.existsByPhone(phone)) {
-            throw fieldValidation("phone", "This phone is already registered.");
+            throw ApiException.validation("phone", "This phone is already registered.");
         }
 
         User user = User.builder()
@@ -198,10 +196,10 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void resetPassword(ResetPasswordRequest request) {
         if (!request.newPassword().equals(request.confirmPassword())) {
-            throw fieldValidation("confirmPassword", "The two passwords are not equal.");
+            throw ApiException.validation("confirmPassword", "The two passwords are not equal.");
         }
         if (request.newPassword().length() < authProperties.getMinPasswordLength()) {
-            throw fieldValidation("newPassword",
+            throw ApiException.validation("newPassword",
                     "The password must have at least " + authProperties.getMinPasswordLength() + " characters.");
         }
         String tokenHash = sha256Hex(request.token());
@@ -252,11 +250,6 @@ public class AuthServiceImpl implements AuthService {
     private ApiException invalidResetToken() {
         return new ApiException(HttpStatus.BAD_REQUEST, "INVALID_RESET_TOKEN",
                 "This reset token is not valid or has expired.");
-    }
-
-    private ApiException fieldValidation(String field, String message) {
-        return new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, "VALIDATION_ERROR", message,
-                List.of(new ApiErrorResponse.FieldError(field, message)));
     }
 
     private static String normalizeEmail(String email) {
