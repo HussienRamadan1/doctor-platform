@@ -37,3 +37,6 @@ build/
 
 ### Local design documentation ###
 docs/
+
+### Local API test collection ###
+postman/
