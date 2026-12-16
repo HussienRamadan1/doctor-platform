@@ -1,8 +1,8 @@
 package com.medcare.doctor_platform.config;
 
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.entity.UserRole;
-import com.medcare.doctor_platform.entity.UserStatus;
+import com.medcare.doctor_platform.enums.UserRole;
+import com.medcare.doctor_platform.enums.UserStatus;
 import com.medcare.doctor_platform.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

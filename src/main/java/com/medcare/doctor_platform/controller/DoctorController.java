@@ -22,12 +22,12 @@ public class DoctorController {
 
     @GetMapping("/profile")
     public DoctorProfileResponse getProfile(@AuthenticationPrincipal User user) {
-        return doctorProfileService.getProfile(user.getId());
+        return doctorProfileService.getProfile(user);
     }
 
     @PutMapping("/profile")
     public DoctorProfileResponse updateProfile(@AuthenticationPrincipal User user,
                                                @Valid @RequestBody UpdateDoctorProfileRequest request) {
-        return doctorProfileService.updateProfile(user.getId(), request);
+        return doctorProfileService.updateProfile(user, request);
     }
 }

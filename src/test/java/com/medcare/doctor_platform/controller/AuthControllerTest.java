@@ -1,24 +1,16 @@
 package com.medcare.doctor_platform.controller;
 
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.entity.UserRole;
-import com.medcare.doctor_platform.entity.UserStatus;
-import com.medcare.doctor_platform.repository.DoctorProfileRepository;
-import com.medcare.doctor_platform.repository.PatientProfileRepository;
-import com.medcare.doctor_platform.repository.UserRepository;
+import com.medcare.doctor_platform.enums.UserRole;
+import com.medcare.doctor_platform.enums.UserStatus;
 import com.medcare.doctor_platform.service.auth.VerificationMailService;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
 
@@ -34,37 +26,13 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-class AuthControllerTest {
-
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private ObjectMapper objectMapper;
-
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private PatientProfileRepository patientProfileRepository;
-
-    @Autowired
-    private DoctorProfileRepository doctorProfileRepository;
+class AuthControllerTest extends AbstractControllerTest {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
 
     @MockitoBean
     private VerificationMailService mailService;
-
-    @BeforeEach
-    void cleanDatabase() {
-        patientProfileRepository.deleteAll();
-        doctorProfileRepository.deleteAll();
-        userRepository.deleteAll();
-    }
 
     @Test
     void registerReturns201WithProfileId() throws Exception {
@@ -268,11 +236,6 @@ class AuthControllerTest {
 
     private String tokenOf(MvcResult result) throws Exception {
         return String.valueOf(bodyOf(result).get("accessToken"));
-    }
-
-    @SuppressWarnings("unchecked")
-    private Map<String, Object> bodyOf(MvcResult result) throws Exception {
-        return objectMapper.readValue(result.getResponse().getContentAsString(), Map.class);
     }
 
     private String patientBody(String email, String phone) {

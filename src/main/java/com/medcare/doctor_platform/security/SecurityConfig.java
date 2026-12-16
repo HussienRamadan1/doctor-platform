@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.config;
+package com.medcare.doctor_platform.security;
 
 import com.medcare.doctor_platform.exception.ApiErrorResponse;
 import jakarta.servlet.http.HttpServletResponse;

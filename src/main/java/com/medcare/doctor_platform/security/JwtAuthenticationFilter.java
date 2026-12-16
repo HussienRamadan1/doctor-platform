@@ -1,7 +1,7 @@
-package com.medcare.doctor_platform.config;
+package com.medcare.doctor_platform.security;
 
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.entity.UserStatus;
+import com.medcare.doctor_platform.enums.UserStatus;
 import com.medcare.doctor_platform.repository.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

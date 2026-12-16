@@ -1,5 +1,7 @@
 package com.medcare.doctor_platform.entity;
 
+import com.medcare.doctor_platform.enums.UserRole;
+import com.medcare.doctor_platform.enums.UserStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

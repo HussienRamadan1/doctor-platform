@@ -6,8 +6,8 @@ import com.medcare.doctor_platform.entity.DoctorProfile;
 import com.medcare.doctor_platform.entity.PatientProfile;
 import com.medcare.doctor_platform.entity.Specialty;
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.entity.UserRole;
-import com.medcare.doctor_platform.entity.UserStatus;
+import com.medcare.doctor_platform.enums.UserRole;
+import com.medcare.doctor_platform.enums.UserStatus;
 import com.medcare.doctor_platform.exception.ApiException;
 import com.medcare.doctor_platform.repository.DoctorProfileRepository;
 import com.medcare.doctor_platform.repository.PatientProfileRepository;
@@ -60,7 +60,7 @@ class DoctorProfileServiceTest {
         DoctorProfile profile = createDoctor("doctor-fields@example.com", "+966511000001");
         Specialty specialty = specialtyRepository.findAll().get(0);
 
-        DoctorProfileResponse response = doctorProfileService.updateProfile(profile.getUser().getId(),
+        DoctorProfileResponse response = doctorProfileService.updateProfile(profile.getUser(),
                 new UpdateDoctorProfileRequest(specialty.getId(), "LIC-100", new BigDecimal("150.00"), 12,
                         "طبيب عام بخبرة طويلة", List.of("arabic", "english"), "الرياض - حي النخيل"));
 
@@ -78,11 +78,10 @@ class DoctorProfileServiceTest {
     @Test
     void nullFieldsKeepTheSavedValues() {
         DoctorProfile profile = createDoctor("doctor-keep@example.com", "+966511000002");
-        Long userId = profile.getUser().getId();
 
-        doctorProfileService.updateProfile(userId, new UpdateDoctorProfileRequest(null, "LIC-200",
+        doctorProfileService.updateProfile(profile.getUser(), new UpdateDoctorProfileRequest(null, "LIC-200",
                 new BigDecimal("100.00"), 5, null, null, null));
-        DoctorProfileResponse response = doctorProfileService.updateProfile(userId,
+        DoctorProfileResponse response = doctorProfileService.updateProfile(profile.getUser(),
                 new UpdateDoctorProfileRequest(null, null, null, null, "نبذة جديدة", null, null));
 
         assertEquals("LIC-200", response.licenseNumber());
@@ -97,7 +96,7 @@ class DoctorProfileServiceTest {
         patientProfileRepository.save(PatientProfile.builder().user(patient).build());
 
         ApiException error = assertThrows(ApiException.class,
-                () -> doctorProfileService.updateProfile(patient.getId(),
+                () -> doctorProfileService.updateProfile(patient,
                         new UpdateDoctorProfileRequest(null, "LIC-300", null, null, null, null, null)));
 
         assertEquals(HttpStatus.FORBIDDEN, error.getStatus());
@@ -107,13 +106,13 @@ class DoctorProfileServiceTest {
     void languagesAreNormalizedAndDeduplicated() {
         DoctorProfile profile = createDoctor("doctor-languages@example.com", "+966511000004");
 
-        DoctorProfileResponse response = doctorProfileService.updateProfile(profile.getUser().getId(),
+        DoctorProfileResponse response = doctorProfileService.updateProfile(profile.getUser(),
                 new UpdateDoctorProfileRequest(null, null, null, null, null,
                         List.of(" Arabic ", "ENGLISH", "english"), null));
 
         assertEquals(List.of("arabic", "english"), response.languages());
         assertEquals(List.of("arabic", "english"),
-                doctorProfileService.getProfile(profile.getUser().getId()).languages());
+                doctorProfileService.getProfile(profile.getUser()).languages());
     }
 
     @Test
@@ -121,7 +120,7 @@ class DoctorProfileServiceTest {
         DoctorProfile profile = createDoctor("doctor-unknown-specialty@example.com", "+966511000006");
 
         ApiException error = assertThrows(ApiException.class,
-                () -> doctorProfileService.updateProfile(profile.getUser().getId(),
+                () -> doctorProfileService.updateProfile(profile.getUser(),
                         new UpdateDoctorProfileRequest(999L, null, null, null, null, null, null)));
 
         assertEquals(HttpStatus.UNPROCESSABLE_ENTITY, error.getStatus());
@@ -131,7 +130,7 @@ class DoctorProfileServiceTest {
     void theDoctorCannotVerifyHimself() {
         DoctorProfile profile = createDoctor("doctor-not-verified@example.com", "+966511000005");
 
-        DoctorProfileResponse response = doctorProfileService.updateProfile(profile.getUser().getId(),
+        DoctorProfileResponse response = doctorProfileService.updateProfile(profile.getUser(),
                 new UpdateDoctorProfileRequest(null, "LIC-400", new BigDecimal("200.00"), 20,
                         "نبذة", List.of("arabic"), "جدة"));
 

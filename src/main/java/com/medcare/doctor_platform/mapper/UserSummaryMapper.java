@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.service.user;
+package com.medcare.doctor_platform.mapper;
 
 import com.medcare.doctor_platform.dto.response.LoginResponse;
 import com.medcare.doctor_platform.dto.response.RegisterResponse;

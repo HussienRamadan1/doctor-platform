@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.config;
+package com.medcare.doctor_platform.security;
 
 import com.medcare.doctor_platform.entity.User;
 import io.jsonwebtoken.Claims;
@@ -46,6 +46,7 @@ public class JwtService {
     public ParsedToken parse(String token) {
         Claims claims = Jwts.parser()
                 .verifyWith(key)
+                .requireIssuer(properties.getIssuer())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();

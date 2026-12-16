@@ -1,6 +1,6 @@
 package com.medcare.doctor_platform.dto.response;
 
-import com.medcare.doctor_platform.entity.UserRole;
+import com.medcare.doctor_platform.enums.UserRole;
 
 public record RegisterResponse(
         String message,

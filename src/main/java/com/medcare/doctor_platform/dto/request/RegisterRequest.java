@@ -1,6 +1,6 @@
 package com.medcare.doctor_platform.dto.request;
 
-import com.medcare.doctor_platform.entity.UserRole;
+import com.medcare.doctor_platform.enums.UserRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -18,7 +18,7 @@ public record RegisterRequest(
         String email,
 
         @NotBlank(message = "Password is required.")
-        @Size(min = 8, max = 72, message = "Password must have between 8 and 72 characters.")
+        @Size(max = 72, message = "Password must have at most 72 characters.")
         String password,
 
         @NotBlank(message = "Phone is required.")

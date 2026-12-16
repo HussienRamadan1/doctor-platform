@@ -1,7 +1,7 @@
 package com.medcare.doctor_platform.repository;
 
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.entity.UserRole;
+import com.medcare.doctor_platform.enums.UserRole;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

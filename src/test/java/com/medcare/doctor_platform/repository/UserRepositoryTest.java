@@ -3,11 +3,12 @@ package com.medcare.doctor_platform.repository;
 import com.medcare.doctor_platform.entity.DoctorProfile;
 import com.medcare.doctor_platform.entity.PatientProfile;
 import com.medcare.doctor_platform.entity.User;
-import com.medcare.doctor_platform.entity.UserRole;
-import com.medcare.doctor_platform.entity.UserStatus;
+import com.medcare.doctor_platform.enums.UserRole;
+import com.medcare.doctor_platform.enums.UserStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -47,7 +48,7 @@ class UserRepositoryTest {
     void duplicateEmailIsRejected() {
         userRepository.saveAndFlush(user("repo2@example.com", "+966500000201", UserRole.PATIENT));
 
-        assertThrows(Exception.class,
+        assertThrows(DataIntegrityViolationException.class,
                 () -> userRepository.saveAndFlush(user("repo2@example.com", "+966500000202", UserRole.PATIENT)));
     }
 

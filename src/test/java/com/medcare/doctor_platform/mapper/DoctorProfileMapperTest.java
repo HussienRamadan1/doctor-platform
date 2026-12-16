@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.service.profile;
+package com.medcare.doctor_platform.mapper;
 
 import com.medcare.doctor_platform.dto.response.DoctorProfileResponse;
 import com.medcare.doctor_platform.entity.DoctorProfile;

@@ -1,4 +1,4 @@
-package com.medcare.doctor_platform.config;
+package com.medcare.doctor_platform.security;
 
 import lombok.Getter;
 import lombok.Setter;
