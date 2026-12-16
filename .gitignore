@@ -35,6 +35,10 @@ build/
 ### Local OpenCode plans ###
 .opencode/plans/
 
+
+### Local Freebuffer ###
+.freebuff
+
 ### Local design documentation ###
 docs/
 
