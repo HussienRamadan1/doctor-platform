@@ -34,3 +34,13 @@ build/
 
 ### Local OpenCode plans ###
 .opencode/plans/
+
+
+### Local Freebuffer ###
+.freebuff
+
+### Local design documentation ###
+docs/
+
+### Local API test collection ###
+postman/
