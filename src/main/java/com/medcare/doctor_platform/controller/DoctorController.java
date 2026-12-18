@@ -4,6 +4,8 @@ import com.medcare.doctor_platform.dto.request.UpdateDoctorProfileRequest;
 import com.medcare.doctor_platform.dto.response.DoctorProfileResponse;
 import com.medcare.doctor_platform.entity.User;
 import com.medcare.doctor_platform.service.profile.DoctorProfileService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -15,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/doctor")
+@Tag(name = "Doctor profile", description = "Professional profile of the authenticated doctor.")
+@SecurityRequirement(name = "bearerAuth")
 @RequiredArgsConstructor
 public class DoctorController {
 

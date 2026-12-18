@@ -11,6 +11,8 @@ import com.medcare.doctor_platform.dto.response.LoginResponse;
 import com.medcare.doctor_platform.dto.response.RegisterResponse;
 import com.medcare.doctor_platform.entity.User;
 import com.medcare.doctor_platform.service.auth.AuthService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Authentication", description = "Registration, email verification, login, logout and password reset.")
 @RequiredArgsConstructor
 public class AuthController {
 
@@ -64,6 +67,7 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
+    @SecurityRequirement(name = "bearerAuth")
     public AuthMessageResponse logout(@AuthenticationPrincipal User user) {
         authService.logout(user.getId());
         return new AuthMessageResponse("The session was closed.");
