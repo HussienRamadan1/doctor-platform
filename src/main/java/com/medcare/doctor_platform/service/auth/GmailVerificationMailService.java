@@ -11,9 +11,10 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+// Default provider: it sends real mail through Gmail SMTP and needs MAIL_USERNAME and MAIL_PASSWORD.
 @Slf4j
 @Service
-@Profile("gmail")
+@Profile("!test")
 public class GmailVerificationMailService implements VerificationMailService {
 
     private static final String DEFAULT_RESET_LINK_BASE_URL = "http://localhost:3000/reset-password";
@@ -29,7 +30,7 @@ public class GmailVerificationMailService implements VerificationMailService {
                                         @Value("${spring.mail.username:}") String username,
                                         @Value("${spring.mail.password:}") String password) {
         if (!StringUtils.hasText(username) || !StringUtils.hasText(password)) {
-            throw new IllegalStateException("The gmail profile requires MAIL_USERNAME and MAIL_PASSWORD.");
+            throw new IllegalStateException("Sending mail requires MAIL_USERNAME and MAIL_PASSWORD.");
         }
         this.mailSender = mailSender;
         this.authProperties = authProperties;

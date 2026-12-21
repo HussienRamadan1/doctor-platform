@@ -4,9 +4,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
+// Test-only provider: it keeps the build from sending real email. Gmail is the default everywhere else.
 @Slf4j
 @Service
-@Profile("!dev & !gmail")
+@Profile("test")
 public class SilentVerificationMailService implements VerificationMailService {
 
     @Override
